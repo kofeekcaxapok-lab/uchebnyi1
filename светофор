@@ -1,0 +1,46 @@
+const int led_green = 7;
+const int led_yellow = 6;
+const int led_red = 5;
+const int flash = 500;
+
+void setup() {
+pinMode(led_green, OUTPUT);
+pinMode(led_yellow, OUTPUT);
+pinMode(led_red, OUTPUT);
+}
+
+void loop() {
+  // красный горит 5 секунд
+digitalWrite(led_red, HIGH);
+delay(5000);
+
+// красный + жёлтый горит 2 секунды
+digitalWrite(led_red, HIGH);
+digitalWrite(led_yellow, HIGH);
+delay(2000);
+
+  // жёлтый горит 3 секунд
+digitalWrite(led_yellow, LOW);
+digitalWrite(led_red, LOW);
+
+
+
+  // зелёный горит 5 секунд
+  digitalWrite(led_yellow, LOW);
+  digitalWrite(led_green, HIGH);
+  delay(5000);
+
+   // мигание зелёным 3 секунд
+    for (int i=0; i<=3; i++) {
+   digitalWrite(led_green, LOW);
+   delay(flash);
+   digitalWrite(led_green, HIGH);
+   delay(flash);
+}
+digitalWrite(led_green, LOW);
+
+// жёлтый перед красным 3 секунды
+digitalWrite(led_yellow, HIGH);
+delay(3000);
+digitalWrite(led_yellow, LOW);
+}
