@@ -1,0 +1,29 @@
+const int led_green = 7;
+const int flash = 500;
+
+
+
+
+
+void setup() {
+  // put your setup code here, to run once:
+pinMode(led_green, OUTPUT);
+digitalWrite(led_green, LOW);
+
+}
+
+void loop() {
+  // put your main code here, to run repeatedly:
+  
+  for (int i=0; i<=10; i++)
+  {
+  
+  digitalWrite(led_green, HIGH);
+  delay(flash);
+  digitalWrite(led_green, LOW);
+  delay(flash);
+  }
+digitalWrite(led_green, LOW);
+delay(3000);
+
+}
